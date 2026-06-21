@@ -6,4 +6,12 @@
 #include <cuda_device_runtime_api.h>
 #include <cuda_helpers.h>
 
-void CallHelloWorld() {}
+__global__ void HelloWorldKernel() {
+    printf("Hello, world!");
+}
+
+void CallHelloWorld() {
+    HelloWorldKernel<<<1, 1>>>();
+
+    cudaDeviceSynchronize();
+}
